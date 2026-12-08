@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国茶道礼仪 – Lễ Nghi Bàn Trà Trung Quốc</title>
+<style>
+/* ===== Biến màu & font ===== */
+:root{--g:#7B9E6B;--gd:#3f5a38;--gold:#D4AF37;--cream:#FDF6E3;--ink:#2b2a22;--py:#2f6fb0;--vi:#4a4a44;--red:#b4382e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.55;
+ background-image:radial-gradient(circle at 10% 0,#eef2dc 0,transparent 40%),radial-gradient(circle at 100% 30%,#f6ecc4 0,transparent 35%)}
+.han{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+.py{color:var(--py);font-style:italic}.vi{color:var(--vi)}
+/* ===== Header ===== */
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:2px solid var(--gold)}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(1.3rem,3vw,2rem);color:var(--gd);letter-spacing:.08em}
+h1 small{font-family:system-ui;font-size:.5em;letter-spacing:0;color:var(--vi);margin-left:8px}
+.seal{display:inline-block;background:var(--red);color:#fff;font-size:.55em;padding:2px 6px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--g);background:#fff;color:var(--gd);border-radius:20px;padding:5px 14px;transition:.15s}
+button:hover{background:var(--g);color:#fff}button.act{background:var(--gd);color:#fff;border-color:var(--gd)}
+button:focus-visible,.hs:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== Bố cục ===== */
+main{display:grid;grid-template-columns:3fr 2fr;gap:22px;padding:22px 28px;max-width:1280px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+.stage{position:relative;background:#fff8;border:1px solid #d9cfa6;border-radius:14px;padding:10px;box-shadow:0 8px 30px #7b9e6b30}
+svg{width:100%;height:auto;display:block;border-radius:10px}
+.hs{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .2s,filter .2s}
+.hs:hover,.hs.on{transform:scale(1.08);filter:drop-shadow(0 0 5px #D4AF37) drop-shadow(0 0 2px #D4AF37)}
+.hs.pulse{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 9px #D4AF37)}}
+.lbl{font-family:"Noto Serif SC",serif;font-size:13px;fill:#2b2a22;stroke:#FDF6E3;stroke-width:3.5;paint-order:stroke;text-anchor:middle;pointer-events:none;font-weight:600}
+.lblpy{font-size:9px;fill:#2f6fb0;font-style:italic;font-weight:400;font-family:system-ui}
+.hidepy .lblpy,.hidepy .py{display:none}
+.lang-zh .vi{display:none}.lang-vi .py,.lang-vi .lblpy{display:none}
+.steam circle{fill:#fff;opacity:0}.go .steam circle{animation:rise 2.6s infinite}
+.steam circle:nth-child(2){animation-delay:.8s!important}.steam circle:nth-child(3){animation-delay:1.6s!important}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:.7}100%{opacity:0;transform:translateY(-34px) scale(2)}}
+.stream{fill:none;stroke:#c98a2b;stroke-width:4;stroke-linecap:round;opacity:0}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px;align-items:center}
+#cap{min-height:3.2em;padding:8px 12px;margin-top:8px;background:var(--cream);border-left:4px solid var(--gold);border-radius:4px;font-size:1.05rem}
+/* ===== Panel phải ===== */
+.panel{background:#fff9;border:1px solid #d9cfa6;border-radius:14px;padding:14px;align-self:start}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.item{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;cursor:pointer;border-bottom:1px dashed #e3dbb8}
+.item:hover,.item.on{background:#eef3e5}
+.item .big{font-size:1.7rem;min-width:4.4em;color:var(--gd)}
+.item .sp{font-size:.8rem;color:#6b6a60}
+.spk{margin-left:auto;font-size:1rem;padding:4px 9px}
+/* ===== Popup thẻ ===== */
+#ov{position:fixed;inset:0;background:#2b2a2266;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#ov.show{display:flex}
+.card{background:var(--cream);border:3px double var(--gold);border-radius:16px;padding:26px 30px;max-width:380px;width:100%;text-align:center;animation:pop .25s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card .h{font-size:4rem;color:var(--gd);line-height:1.1}.card .p{font-size:1.3rem;margin:4px 0}.card .m{font-size:1.15rem;font-weight:600}
+.card .e{margin:12px 0;padding:8px;background:#fff;border-radius:8px;font-size:.95rem}
+/* ===== Khối dưới ===== */
+section.blk{max-width:1280px;margin:10px auto;padding:20px 28px}
+h2{font-family:"Noto Serif SC",serif;color:var(--gd);margin-bottom:12px;border-bottom:1px solid var(--gold);padding-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.opts button{border-radius:10px;padding:12px;font-size:1.05rem;text-align:left}
+.opts button.ok{background:var(--g);color:#fff}.opts button.no{background:#f2d4cf;border-color:var(--red);color:var(--red)}
+#fb{margin-top:10px;font-weight:600;min-height:1.6em}
+#vq{width:100%;max-width:340px;padding:8px 14px;border:1px solid var(--g);border-radius:20px;font:inherit;margin-bottom:12px;background:#fff}
+#vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.v{background:#fff;border:1px solid #e3dbb8;border-radius:10px;padding:10px 12px}
+.v .big{font-size:1.5rem;color:var(--gd)}.v .ex{font-size:.88rem;margin-top:4px;color:#555}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:30;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mv{transition:transform 1s ease-in-out;transform-box:fill-box;transform-origin:center}
+.t{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .9s}
+.fm .mv,.fm .t{transition-duration:.01s!important}
+.sim .lbl{opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 2px 6px}.chip{font-size:.88rem;padding:3px 10px;border-radius:14px}
+.pb{background:#e8dfb8;border-radius:3px}#prog{height:5px;background:var(--gold);width:0;transition:width .5s;border-radius:3px}
+#sub{font-weight:600;color:var(--gd);margin-top:4px;min-height:1.5em}
+select{font:inherit;border:1px solid var(--g);border-radius:20px;padding:4px 8px;background:#fff}
+</style>
+</head>
+<body class="lang-both">
+<header>
+ <h1><span class="seal">茶</span>中国茶道礼仪<small>– Lễ Nghi Bàn Trà Trung Quốc</small></h1>
+ <div class="ctl">
+  <button data-l="zh">中文</button><button data-l="vi">Tiếng Việt</button><button data-l="both" class="act">中 + Việt</button>
+  <button id="pyBtn" class="act">Pinyin: Bật</button>
+ </div>
+</header>
+
+<main>
+ <!-- ===== Cột trái: mô hình bàn trà 2D ===== -->
+ <div>
+  <div class="stage" id="stage">
+   <svg id="svg" viewBox="0 0 700 480" role="img" aria-label="Bàn trà công phu nhìn từ trên xuống">
+    <defs>
+     <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a47a4b"/><stop offset=".5" stop-color="#8b6338"/><stop offset="1" stop-color="#9a7143"/></linearGradient>
+     <linearGradient id="bam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcc189"/><stop offset="1" stop-color="#c2a063"/></linearGradient>
+     <radialGradient id="clay" cx=".35" cy=".3"><stop offset="0" stop-color="#b56f55"/><stop offset="1" stop-color="#6e3d2c"/></radialGradient>
+     <radialGradient id="jade" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9d6"/></radialGradient>
+     <radialGradient id="steel" cx=".35" cy=".3"><stop offset="0" stop-color="#e4e6e8"/><stop offset="1" stop-color="#8a8f94"/></radialGradient>
+     <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-opacity=".35"/></filter>
+    </defs>
+    <rect width="700" height="480" fill="url(#wood)"/>
+    <g stroke="#6e4c27" stroke-opacity=".3" fill="none"><path d="M0 30Q180 15 350 35T700 25"/><path d="M0 440Q200 455 400 435T700 450"/><path d="M0 410Q150 400 330 415T700 405"/></g>
+    <rect x="5" y="5" width="690" height="470" fill="none" stroke="#D4AF37" stroke-width="2" rx="6"/>
+    <!-- Khăn trải 茶席 -->
+    <rect x="100" y="44" width="460" height="348" rx="10" fill="#ece4c9" opacity=".93"/><rect x="108" y="52" width="444" height="332" rx="7" fill="none" stroke="#b9a874" stroke-dasharray="5 4"/>
+    <!-- 茶盘 Khay trà -->
+    <g class="hs" data-id="tray" tabindex="0" filter="url(#sh)"><rect x="130" y="70" width="400" height="305" rx="22" fill="url(#bam)" stroke="#6e4c27" stroke-width="3"/>
+     <path d="M146 100H514M146 130H514M146 160H514M146 190H514M146 220H514M146 250H514M146 280H514M146 310H514M146 340H514" stroke="#a98648" stroke-width="1.4"/>
+     <rect x="142" y="82" width="376" height="281" rx="16" fill="none" stroke="#D4AF37" stroke-width="1.5"/></g>
+    <!-- 茶宠 Linh vật trà -->
+    <g transform="translate(495,108)"><g class="hs" data-id="pet" tabindex="0" filter="url(#sh)"><ellipse rx="22" ry="15" fill="#5d7a4e"/><circle cy="-15" r="11" fill="#6c8c5b"/><circle cx="-5" cy="-21" r="3.5" fill="#fff"/><circle cx="5" cy="-21" r="3.5" fill="#fff"/><circle cx="-5" cy="-21" r="1.5"/><circle cx="5" cy="-21" r="1.5"/><path d="M-7 -11Q0 -6 7 -11" stroke="#2f4a28" fill="none"/></g></g>
+    <!-- 茶滤 Lưới lọc -->
+    <g transform="translate(440,105)"><g class="hs" data-id="strainer" tabindex="0" filter="url(#sh)"><g class="mv" id="mvStr"><path d="M18 -10Q36 -16 40 -28" stroke="#8b8b80" stroke-width="4" fill="none" stroke-linecap="round"/><circle r="22" fill="url(#steel)" stroke="#777" stroke-width="2"/><circle r="15" fill="#eceee9" stroke="#999" stroke-dasharray="2 2"/></g></g></g>
+    <!-- 茶壶 Ấm trà -->
+    <g transform="translate(255,205)"><g class="hs" data-id="teapot" tabindex="0" filter="url(#sh)"><g class="mv" id="mvPot">
+     <path d="M-34 -8Q-64 2-34 26" stroke="#5b2f21" stroke-width="9" fill="none" stroke-linecap="round"/>
+     <path d="M30 -4Q58 -10 64 -30" stroke="#5b2f21" stroke-width="12" fill="none" stroke-linecap="round"/>
+     <circle r="38" fill="url(#clay)" stroke="#4a281c" stroke-width="2"/><circle r="27" fill="none" stroke="#D4AF37" stroke-opacity=".7"/>
+     <circle r="17" fill="#2a1710"/><g id="potLeaves" style="opacity:0;transition:opacity .6s" fill="#6d8f4a"><ellipse cx="-6" cy="-4" rx="5" ry="2.5"/><ellipse cx="5" cy="3" rx="5" ry="2.5"/><ellipse cx="-3" cy="8" rx="5" ry="2.5"/><ellipse cx="7" cy="-7" rx="5" ry="2.5"/></g>
+     <g class="mv" id="mvLid"><circle r="18" fill="#80472f" stroke="#4a281c" stroke-width="1.5"/><circle r="5" fill="#D4AF37"/></g>
+     <g class="steam"><circle cx="0" cy="-48" r="5"/><circle cx="10" cy="-48" r="5"/><circle cx="5" cy="-48" r="6"/></g></g></g></g>
+    <!-- 公道杯 Chén công đạo (vòi hướng xuống) -->
+    <g transform="translate(400,205)"><g class="hs" data-id="gdb" tabindex="0" filter="url(#sh)"><g class="mv" id="mvPit">
+     <path d="M28 -6Q58 0 28 24" stroke="#8aa87a" stroke-width="7" fill="none"/><path d="M0 28V46" stroke="#8aa87a" stroke-width="10" stroke-linecap="round"/>
+     <circle r="31" fill="url(#jade)" stroke="#7B9E6B" stroke-width="3"/><circle id="gdbTea" class="t" r="26" fill="#d99a3a" opacity=".9"/>
+     <g class="steam"><circle cx="-4" cy="-40" r="5"/><circle cx="6" cy="-40" r="5"/><circle cx="1" cy="-40" r="6"/></g></g></g></g>
+    <!-- 茶杯 3 chén hình chữ V -->
+    <g class="hs" data-id="cup" tabindex="0" filter="url(#sh)">
+     <g id="c0" transform="translate(205,315)"><circle r="24" fill="#fff" stroke="#D4AF37" stroke-width="2.5"/><circle r="19" fill="#f4f1e6"/><circle class="t" r="19" fill="#d99a3a"/></g>
+     <g id="c1" transform="translate(330,342)"><circle r="24" fill="#fff" stroke="#D4AF37" stroke-width="2.5"/><circle r="19" fill="#f4f1e6"/><circle class="t" r="19" fill="#d99a3a"/></g>
+     <g id="c2" transform="translate(455,315)"><circle r="24" fill="#fff" stroke="#D4AF37" stroke-width="2.5"/><circle r="19" fill="#f4f1e6"/><circle class="t" r="19" fill="#d99a3a"/></g></g>
+    <!-- 品茗杯 trên lót chén (chén dâng khách) -->
+    <g transform="translate(430,428)"><g class="hs" data-id="pmb" tabindex="0" filter="url(#sh)"><g class="mv" id="mvPmb"><circle r="30" fill="url(#bam)" stroke="#6e4c27" stroke-width="2"/><circle r="21" fill="#fff" stroke="#7B9E6B" stroke-width="3"/><circle r="16" fill="#f4f1e6"/><circle id="pmbTea" class="t" r="16" fill="#d99a3a"/></g></g></g>
+    <!-- 茶荷 -->
+    <g transform="translate(630,125)"><g class="hs" data-id="cahe" tabindex="0" filter="url(#sh)"><g class="mv" id="mvCahe"><path d="M-26-50Q0-72 26-50L18 50Q0 66-18 50Z" fill="#e2c88f" stroke="#8b6a35" stroke-width="2.5"/><path d="M-16-42Q0-56 16-42L11 42Q0 52-11 42Z" fill="#cfae6c"/><g fill="#5d7a4e"><ellipse cx="-4" cy="-20" rx="6" ry="2.5"/><ellipse cx="5" cy="-8" rx="6" ry="2.5"/><ellipse cx="-3" cy="6" rx="6" ry="2.5"/><ellipse cx="4" cy="20" rx="6" ry="2.5"/><ellipse cx="-2" cy="32" rx="6" ry="2.5"/></g></g></g></g>
+    <!-- 茶则 -->
+    <g transform="translate(630,235)"><g class="hs" data-id="caze" tabindex="0" filter="url(#sh)"><g class="mv" id="mvCaze"><path d="M-34 12L34 -12" stroke="#5a3b1e" stroke-width="6" stroke-linecap="round"/><ellipse cx="-38" cy="14" rx="15" ry="7" transform="rotate(-25 -38 14)" fill="#d6b06a" stroke="#5a3b1e" stroke-width="2"/><g id="spLeaves" style="opacity:0" fill="#5d7a4e"><ellipse cx="-40" cy="12" rx="5" ry="2.5"/><ellipse cx="-34" cy="15" rx="5" ry="2.5"/></g></g></g></g>
+    <!-- 茶巾 -->
+    <g transform="translate(205,428)"><g class="hs" data-id="cajin" tabindex="0" filter="url(#sh)"><rect x="-38" y="-24" width="76" height="48" rx="4" fill="#7B9E6B" stroke="#3f5a38" stroke-width="2"/><path d="M-38 -8H38M-38 8H38" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g></g>
+    <!-- Khách (người lớn) bên phải -->
+    <g transform="translate(672,330)"><ellipse cx="14" rx="12" ry="32" fill="#7B9E6B"/><circle cx="2" r="12" fill="#3b2a1a"/></g><text class="lbl" x="660" y="378">长辈</text><text id="tap" x="575" y="306" font-size="18" style="opacity:0">👆</text>
+    <!-- 煮水壶 Ấm đun nước (vẽ sau cùng để nổi lên khi rót) -->
+    <g transform="translate(65,175)"><g class="hs" data-id="kettle" tabindex="0" filter="url(#sh)"><g class="mv" id="mvKet"><path d="M-34 -6Q-66 -4-34 24" stroke="#333" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 -8Q56 -14 62 -30" stroke="#777" stroke-width="10" fill="none" stroke-linecap="round"/><circle r="34" fill="url(#steel)" stroke="#555" stroke-width="2"/><circle r="15" fill="#cfd2d4" stroke="#666"/><circle r="4" fill="#333"/></g></g></g>
+   </svg>
+   <div class="chips" id="chips"></div>
+   <div class="pb"><div id="prog"></div></div>
+   <div class="bar">
+    <button id="prevBtn" aria-label="Bước trước">⏮</button><button id="playBtn" class="act">▶️ Phát video thao tác</button><button id="nextBtn" aria-label="Bước sau">⏭</button>
+    <select id="spd" aria-label="Tốc độ"><option value="0.7">0.7×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+    <button id="p7">🍵 Rót 7 phần</button><button id="p10">🫗 Rót đầy</button><button id="rstBtn">↺ Đặt lại</button>
+   </div>
+   <div id="cap"><div id="capMain" class="han">Bấm ▶️ để xem video từng bước, hoặc click vào vật phẩm 👆</div><div id="sub" class="vi"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== Cột phải: 3 tab ===== -->
+ <aside class="panel">
+  <div class="tabs">
+   <button class="act" data-t="tools">茶具 · Dụng cụ</button><button data-t="acts">茶艺 · Thao tác</button><button data-t="rules">茶礼 · Lễ nghi</button>
+  </div>
+  <div class="bar" style="padding-top:0"><button id="readAll">🔊 Đọc toàn bộ</button><button id="stopBtn">⏹ Dừng</button></div>
+  <div id="list"></div>
+ </aside>
+</main>
+
+<div id="ov"><div class="card" id="cardBox"></div></div>
+
+<!-- ===== Quiz ===== -->
+<section class="blk">
+ <h2>📝 Bài kiểm tra nhanh · 小测验</h2>
+ <div id="qn" style="color:#6b6a60"></div>
+ <div id="qq" class="han" style="font-size:1.25rem;margin-top:4px"></div>
+ <div class="opts" id="qo"></div><div id="fb"></div>
+</section>
+
+<!-- ===== Từ vựng ===== -->
+<section class="blk">
+ <h2>📚 Mở rộng vốn từ · 词汇拓展</h2>
+ <input id="vq" type="search" placeholder="🔍 Tìm: Hán tự, pinyin hoặc nghĩa…">
+ <div id="vg"></div>
+</section>
+
+<script>
+/* ===== Dữ liệu: dụng cụ [id, hán, pinyin, nghĩa, ví dụ, dịch] ===== */
+const I=[
+['teapot','茶壶','cháhú','Ấm trà','这把茶壶很漂亮。','Chiếc ấm trà này rất đẹp.'],
+['cup','茶杯','chábēi','Chén trà','三个茶杯排成V形。','Ba chén trà xếp hình chữ V.'],
+['gdb','公道杯','gōngdàobēi','Chén công đạo (chia trà)','公道杯让每杯茶一样浓。','Chén công đạo giúp mỗi chén trà đậm như nhau.'],
+['strainer','茶滤','chálǜ','Lưới lọc trà','茶滤可以挡住茶叶。','Lưới lọc giữ lại lá trà.'],
+['cahe','茶荷','cháhé','Khay đựng trà khô','请看茶荷里的茶叶。','Mời xem lá trà trong khay.'],
+['caze','茶则','cházé','Thìa xúc trà','用茶则取茶叶。','Dùng thìa xúc trà lấy lá trà.'],
+['cajin','茶巾','chájīn','Khăn lau trà','茶巾可以擦干水。','Khăn trà dùng để lau khô nước.'],
+['tray','茶盘','chápán','Khay trà','茶具都放在茶盘上。','Dụng cụ trà đều đặt trên khay.'],
+['pet','茶宠','cháchǒng','Linh vật trà','茶宠遇热水会变色。','Linh vật trà gặp nước nóng sẽ đổi màu.'],
+['pmb','品茗杯','pǐnmíngbēi','Chén thưởng trà','我用品茗杯品茶。','Tôi dùng chén thưởng trà để nhấp trà.'],
+['kettle','煮水壶','zhǔshuǐhú','Ấm đun nước','煮水壶里有开水。','Trong ấm đun có nước sôi.']];
+/* Thao tác [hán, pinyin, nghĩa, ví dụ, dịch] */
+const A=[
+['温杯','wēnbēi','Tráng ấm chén','先温杯，再放茶叶。','Tráng chén trước rồi mới cho trà.'],
+['洗茶','xǐchá','Rửa trà','第一泡是洗茶。','Nước đầu tiên là để rửa trà.'],
+['冲泡','chōngpào','Pha trà','水温八十度冲泡绿茶。','Pha trà xanh bằng nước 80 độ.'],
+['斟茶','zhēnchá','Rót trà','请让我给您斟茶。','Xin để cháu rót trà cho ông/bà.'],
+['奉茶','fèngchá','Dâng trà','我双手奉茶给爷爷。','Cháu hai tay dâng trà cho ông.'],
+['品茶','pǐnchá','Thưởng trà','慢慢品茶，别着急。','Thưởng trà từ từ, đừng vội.'],
+['闻香','wénxiāng','Ngửi hương','先闻香，再喝茶。','Ngửi hương trước rồi mới uống.'],
+['叩指礼','kòuzhǐlǐ','Lễ gõ ngón tay cảm ơn','他给我倒茶，我行叩指礼。','Anh ấy rót trà, tôi gõ ngón tay cảm ơn.']];
+/* Lễ nghi [hán, pinyin, nghĩa, giải thích] */
+const R=[
+['茶满欺人，酒满敬人','chá mǎn qī rén, jiǔ mǎn jìng rén','Trà đầy là khinh, rượu đầy là kính','Trà rót đầy chén dễ bỏng tay và bị xem là thiếu tôn trọng; rượu đầy mới thể hiện lòng kính.'],
+['先长后幼','xiān zhǎng hòu yòu','Người lớn trước, trẻ sau','Dâng và rót trà cho người lớn tuổi trước.'],
+['双手奉茶','shuāngshǒu fèngchá','Dâng trà bằng hai tay','Hai tay nâng chén, thể hiện sự trân trọng.'],
+['叩指礼','kòuzhǐlǐ','Gõ ngón tay cảm ơn khi được rót trà','Gõ nhẹ 1–3 lần xuống bàn bằng ngón trỏ và giữa để cảm ơn.'],
+['不倒满杯','bù dào mǎn bēi','Không rót đầy chén – chỉ 7 phần','七分满 (qī fēn mǎn): bảy phần là vừa đẹp, ba phần còn lại là tình cảm.'],
+['不喝头道茶','bù hē tóudàochá','Không uống nước trà đầu tiên','Nước đầu dùng để rửa trà và đánh thức lá trà.']];
+/* Từ vựng mở rộng [hán, pinyin, nghĩa, ví dụ, dịch] */
+const V=[
+['茶海','cháhǎi','Chén chia trà (trà hải)','茶海里有热茶。','Trong chén chia trà có trà nóng.'],
+['茶匙','cháchí','Thìa trà','请用茶匙搅一搅。','Xin dùng thìa trà khuấy nhẹ.'],
+['茶夹','chájiā','Kẹp trà','用茶夹拿茶杯。','Dùng kẹp trà gắp chén.'],
+['茶针','cházhēn','Kim thông trà','茶针可以拨开茶叶。','Kim trà dùng để gạt lá trà.'],
+['茶漏','chálòu','Phễu trà','把茶叶放进茶漏。','Cho lá trà vào phễu.'],
+['盖碗','gàiwǎn','Chén có nắp','盖碗泡茶很方便。','Pha trà bằng chén có nắp rất tiện.'],
+['闻香杯','wénxiāngbēi','Chén ngửi hương','闻香杯里很香。','Trong chén ngửi hương rất thơm.'],
+['杯垫','bēidiàn','Lót chén','杯垫是竹子做的。','Lót chén làm bằng tre.'],
+['茶席','cháxí','Bàn/chiếu trà','茶席布置得很雅致。','Bàn trà bày biện rất tao nhã.'],
+['冲泡','chōngpào','Pha (trà)','冲泡三分钟就好。','Pha ba phút là được.'],
+['醒茶','xǐngchá','Đánh thức trà','先醒茶再冲泡。','Đánh thức trà trước rồi mới pha.'],
+['出汤','chūtāng','Rót nước trà ra','时间到了，可以出汤。','Đến giờ rồi, có thể rót trà ra.'],
+['分茶','fēnchá','Chia trà','把茶分到每个杯子里。','Chia trà vào từng chén.'],
+['续水','xùshuǐ','Châm thêm nước','服务员来续水。','Nhân viên đến châm thêm nước.'],
+['洗杯','xǐbēi','Rửa chén','喝完茶要洗杯。','Uống trà xong phải rửa chén.'],
+['温壶','wēnhú','Tráng ấm','温壶可以保持茶香。','Tráng ấm giúp giữ hương trà.'],
+['奉茶','fèngchá','Dâng trà','学生向老师奉茶。','Học sinh dâng trà cho thầy cô.'],
+['浓','nóng','Đậm','这杯茶太浓了。','Chén trà này đậm quá.'],
+['淡','dàn','Nhạt','茶有点儿淡。','Trà hơi nhạt.'],
+['香','xiāng','Thơm','这茶真香！','Trà này thơm thật!'],
+['醇','chún','Đậm đà, êm','这茶味道很醇。','Vị trà này rất đậm đà.'],
+['回甘','huígān','Hậu ngọt','喝完有回甘。','Uống xong có hậu ngọt.'],
+['生津','shēngjīn','Sinh tân (tiết nước bọt)','茶能生津止渴。','Trà làm tiết nước bọt, hết khát.'],
+['苦涩','kǔsè','Đắng chát','泡太久会苦涩。','Ngâm lâu sẽ đắng chát.'],
+['清香','qīngxiāng','Hương thanh nhẹ','绿茶有清香。','Trà xanh có hương thanh nhẹ.'],
+['敬茶','jìngchá','Mời trà (kính trà)','新人给父母敬茶。','Cô dâu chú rể kính trà cha mẹ.'],
+['谢茶','xièchá','Cảm ơn khi được mời trà','我用叩指礼谢茶。','Tôi gõ ngón tay để cảm ơn trà.'],
+['叩指','kòuzhǐ','Gõ ngón tay','他轻轻叩指表示感谢。','Anh ấy gõ nhẹ ngón tay để cảm ơn.'],
+['长幼有序','zhǎngyòu yǒu xù','Lớn nhỏ có thứ tự','茶桌上要长幼有序。','Bên bàn trà phải lớn nhỏ có thứ tự.'],
+['尊卑有别','zūnbēi yǒu bié','Trên dưới phân biệt','古代讲究尊卑有别。','Thời xưa coi trọng phân biệt trên dưới.']];
+/* ===== Tiện ích ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let tok=0,showPy=true,tab='tools';
+function speak(t,cb){ /* Phát âm tiếng Trung, rate 0.85 */
+ if(!('speechSynthesis' in window)){alert('Trình duyệt không hỗ trợ đọc tiếng Trung');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;
+ const v=speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;
+ if(cb)u.onend=cb;speechSynthesis.speak(u)}
+function speakList(a,i=0,my=++tok){if(i>=a.length||my!==tok)return;speak(a[i],()=>setTimeout(()=>speakList(a,i+1,my),350))}
+function stopAll(){tok++;if('speechSynthesis' in window)speechSynthesis.cancel()}
+const byId=id=>I.find(x=>x[0]===id);
+
+/* ===== Nhãn chữ Hán (toạ độ cục bộ của từng nhóm) ===== */
+const LP={tray:[330,392],pet:[0,30],strainer:[0,38],teapot:[0,60],gdb:[0,56],cup:[330,384],pmb:[0,52],cahe:[0,86],caze:[0,38],cajin:[0,42],kettle:[0,58]};
+Object.entries(LP).forEach(([id,[x,y]])=>{const g=$(`[data-id=${id}]`),d=byId(id);
+ g.insertAdjacentHTML('beforeend',`<text class="lbl" x="${x}" y="${y}">${d[1]}</text><text class="lbl lblpy" x="${x}" y="${y+10}">${d[2]}</text>`);
+ g.addEventListener('click',()=>openCard(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(id)}})});
+
+/* ===== Thẻ thông tin popup ===== */
+function openCard(id,noSpeak){const d=byId(id);hl(id);
+ $('#cardBox').innerHTML=`<div class="h han">${d[1]}</div><div class="p py">${d[2]}</div><div class="m vi">${d[3]}</div>
+  <div class="e"><div class="han">${d[4]}</div><div class="vi" style="font-size:.85rem">${d[5]}</div></div>
+  <button onclick="speak('${d[1]}')">🔊 Nghe lại</button> <button onclick="closeCard()">Đóng</button>`;
+ $('#ov').classList.add('show');if(!noSpeak)speak(d[1])}
+function closeCard(){$('#ov').classList.remove('show');stopAll()}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeCard()});
+function hl(id,ms=1800){const g=$(`[data-id=${id}]`);if(!g)return;g.classList.add('on');setTimeout(()=>g.classList.remove('on'),ms)}
+
+/* ===== Tab & danh sách ===== */
+function render(){
+ const L=$('#list');
+ if(tab==='tools')L.innerHTML=I.map(d=>`<div class="item" data-id="${d[0]}"><div class="big han">${d[1]}</div><div><div class="py">${d[2]}</div><div class="vi sp">${d[3]}</div></div><button class="spk">🔊</button></div>`).join('');
+ if(tab==='acts')L.innerHTML=A.map((d,i)=>`<div class="item" data-i="${i}"><div class="big han">${d[0]}</div><div><div class="py">${d[1]}</div><div class="vi sp">${d[2]}</div><div class="han sp">${d[3]}</div></div><button class="spk">🔊</button></div>`).join('');
+ if(tab==='rules')L.innerHTML=R.map((d,i)=>`<div class="item" data-i="${i}"><div><div class="han" style="font-size:1.25rem;color:var(--gd)">${d[0]}</div><div class="py">${d[1]}</div><div class="vi"><b>${d[2]}</b></div><div class="vi sp">${d[3]}</div></div><button class="spk">🔊</button></div>`).join('');
+ $$('#list .item').forEach(el=>el.onclick=()=>{
+  if(tab==='tools'){hl(el.dataset.id,2200);speak(byId(el.dataset.id)[1])}
+  else speak((tab==='acts'?A:R)[el.dataset.i][0]);
+  $$('#list .item').forEach(x=>x.classList.remove('on'));el.classList.add('on')})}
+$$('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('[data-t]').forEach(x=>x.classList.toggle('act',x===b));render()});
+$('#readAll').onclick=()=>speakList((tab==='tools'?I.map(d=>d[1]):tab==='acts'?A.map(d=>d[0]):R.map(d=>d[0])));
+$('#stopBtn').onclick=stopAll;
+
+/* ===== Ngôn ngữ & Pinyin ===== */
+$$('[data-l]').forEach(b=>b.onclick=()=>{document.body.className='lang-'+b.dataset.l+(showPy?'':' hidepy');$$('[data-l]').forEach(x=>x.classList.toggle('act',x===b))});
+$('#pyBtn').onclick=e=>{showPy=!showPy;document.body.classList.toggle('hidepy',!showPy);e.target.textContent='Pinyin: '+(showPy?'Bật':'Tắt');e.target.classList.toggle('act',showPy)};
+
+/* ===== Video thao tác: từng bước, có phụ đề, tạm dừng, tua bước ===== */
+const svg=$('#svg'),NS='http://www.w3.org/2000/svg',M=id=>$('#'+id);
+const WATER='#b9d6e6',T1='#e6d49a',T2='#d99a3a',CX=[205,330,455],CY=[315,342,315];
+let run=0,paused=false,fast=false,speed=1,cur=-1,playing=false;
+const mv=(id,t)=>{M(id).style.transform=t||''};
+const sub=t=>{$('#sub').textContent=t},say=t=>{if(!fast)speak(t)};
+const fillT=(el,k,c)=>{el.style.transform=`scale(${k})`;if(c)el.setAttribute('fill',c)};
+const cupT=i=>$(`#c${i} .t`);
+async function w(ms,my){let t=0;while(t<ms){await new Promise(r=>setTimeout(r,fast?2:40));if(my!==run)throw 'x';if(!paused)t+=fast?400:40*speed}}
+async function pour(x1,y1,x2,y2,ms,my,col=WATER){if(fast)return;
+ const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${x1} ${y1}L${x2} ${y2}`);p.setAttribute('class','stream');svg.appendChild(p);
+ const L=p.getTotalLength();p.style.cssText=`stroke:${col};stroke-dasharray:${L};stroke-dashoffset:${L};opacity:1;transition:stroke-dashoffset .3s`;
+ try{await w(40,my);p.style.strokeDashoffset=0;await w(ms,my)}finally{p.remove()}}
+/* Các thao tác con dùng lại */
+async function kettlePour(my,ms=1800){mv('mvKet','translate(125px,-25px) rotate(-12deg)');await w(1100,my);$('#stage').classList.add('go');await pour(254,122,255,188,ms,my);mv('mvKet','');await w(900,my)}
+async function potToPit(my,col){mv('mvPot','translate(73px,-7px) rotate(12deg)');await w(1000,my);fillT(M('gdbTea'),.85,col);await pour(390,172,400,200,1800,my,col);mv('mvPot','');await w(900,my)}
+async function pitToCups(my,k,col){for(const i of [2,1,0]){mv('mvPit',`translate(${CX[i]-400}px,${CY[i]-62-205}px)`);await w(1000,my);fillT(cupT(i),k,col);await pour(CX[i],CY[i]-18,CX[i],CY[i]-4,900,my,col)}
+ fillT(M('gdbTea'),0);mv('mvPit','');await w(900,my)}
+const clearCups=()=>[0,1,2].forEach(i=>fillT(cupT(i),0));
+const strOn=()=>mv('mvStr','translate(-40px,100px)'),strOff=()=>mv('mvStr','');
+/* [Hán, pinyin, giải thích dễ hiểu, hàm hoạt cảnh] */
+const STEPS=[
+['赏茶','shǎngchá','Ngắm trà: mời khách xem lá trà khô trong khay 茶荷 trước khi pha.',async my=>{
+ sub('Đưa khay 茶荷 ra cho khách xem lá trà');mv('mvCahe','translate(-120px,40px) rotate(10deg)');await w(2600,my);sub('Khách ngắm hình dáng và ngửi hương trà khô');await w(1800,my);mv('mvCahe','');await w(900,my)}],
+['温壶温杯','wēnhú wēnbēi','Tráng ấm và chén bằng nước sôi để làm nóng, giúp trà dậy hương.',async my=>{
+ sub('Rót nước sôi từ 煮水壶 vào ấm');await kettlePour(my);
+ sub('Rót nước từ ấm sang chén công đạo');await potToPit(my,WATER);
+ sub('Rót nước vào 3 chén để tráng chén');await pitToCups(my,.5,WATER);
+ sub('Đổ bỏ nước tráng');await w(900,my);clearCups();await w(900,my)}],
+['置茶','zhìchá','Cho trà: dùng 茶则 xúc trà từ 茶荷 bỏ vào ấm (khoảng 1/4 ấm).',async my=>{
+ sub('Mở nắp ấm');mv('mvLid','translate(-30px,-46px) rotate(-25deg)');await w(1000,my);
+ sub('Dùng 茶则 xúc trà từ 茶荷');mv('mvCaze','translate(38px,-124px)');await w(1200,my);M('spLeaves').style.opacity=1;await w(600,my);
+ sub('Cho lá trà vào ấm');mv('mvCaze','translate(-337px,-44px)');await w(1700,my);M('spLeaves').style.opacity=0;M('potLeaves').style.opacity=1;await w(700,my);
+ mv('mvCaze','');await w(1000,my);sub('Đậy nắp lại');mv('mvLid','');await w(900,my)}],
+['洗茶','xǐchá','Rửa trà: rót nước rồi đổ ngay. Nước đầu tiên không uống.',async my=>{
+ sub('Rót nước sôi vào ấm');await kettlePour(my,1200);
+ sub('Đặt lưới lọc lên chén công đạo, đổ nước trà đầu sang');strOn();await w(1100,my);await potToPit(my,T1);
+ sub('Rót vào chén để tráng thêm rồi đổ bỏ (头道茶不喝)');await pitToCups(my,.4,T1);clearCups();strOff();await w(1000,my)}],
+['冲泡','chōngpào','Pha trà: rót nước sôi vòng quanh thành ấm, đậy nắp, chờ 20–30 giây.',async my=>{
+ sub('Rót nước thành dòng vòng quanh thành ấm');await kettlePour(my,2600);
+ sub('Đậy nắp, chờ trà ngấm khoảng 20–30 giây');$('#stage').classList.add('go');await w(3500,my)}],
+['出汤分茶','chūtāng fēnchá','Rót trà ra chén công đạo, rồi chia đều vào các chén — chỉ rót 7 phần.',async my=>{
+ sub('Đặt lưới lọc lên chén công đạo');strOn();await w(1100,my);
+ sub('Rót hết trà ra chén công đạo (出汤)');await potToPit(my,T2);
+ sub('Chia trà vào 3 chén, mỗi chén 7 phần (七分满)');await pitToCups(my,.79,T2);strOff();await w(800,my)}],
+['奉茶','fèngchá','Dâng trà: hai tay dâng chén cho người lớn trước; khách gõ ngón tay cảm ơn.',async my=>{
+ sub('Rót trà vào 品茗杯 để dâng khách');fillT(M('pmbTea'),1,T2);await w(900,my);
+ sub('Hai tay dâng chén cho người lớn trước (先长后幼)');mv('mvPmb','translate(180px,-95px)');await w(2400,my);
+ sub('Khách gõ ngón tay xuống bàn để cảm ơn (叩指礼)');for(let k=0;k<3;k++){M('tap').style.opacity=1;await w(350,my);M('tap').style.opacity=0;await w(300,my)}}],
+['闻香品茶','wénxiāng pǐnchá','Thưởng trà: ngửi hương trước, rồi nhấp từng ngụm nhỏ.',async my=>{
+ sub('Nâng chén lên ngửi hương');mv('mvPmb','translate(150px,-125px)');$('#stage').classList.add('go');await w(2200,my);
+ sub('Nhấp từng ngụm nhỏ, cảm nhận vị hậu ngọt (回甘)');fillT(M('pmbTea'),.3);await w(2400,my)}]];
+function ui(i){cur=i;$$('.chip').forEach((c,k)=>c.classList.toggle('act',k===i));const s=STEPS[i];
+ $('#capMain').innerHTML=`<b style="font-size:1.5rem">${s[0]}</b> <span class="py">${s[1]}</span><div class="vi">${s[2]}</div>`;$('#prog').style.width=((i+1)/STEPS.length*100)+'%'}
+function resetScene(){['mvKet','mvPot','mvLid','mvPit','mvStr','mvCahe','mvCaze','mvPmb'].forEach(id=>mv(id,''));
+ [0,1,2].forEach(i=>fillT(cupT(i),0,T2));fillT(M('gdbTea'),0,T2);fillT(M('pmbTea'),0,T2);
+ M('spLeaves').style.opacity=0;M('potLeaves').style.opacity=0;M('tap').style.opacity=0;$('#stage').classList.remove('go');$$('.stream').forEach(p=>p.remove())}
+function setPlay(b){playing=b;$('#playBtn').textContent=b?(paused?'▶️ Tiếp tục':'⏸ Tạm dừng'):'▶️ Phát video thao tác'}
+async function play(from=0){const my=++run;paused=false;setPlay(true);stopAudio();$('#stage').classList.add('sim');resetScene();
+ try{fast=true;$('#stage').classList.add('fm');for(let i=0;i<from;i++)await STEPS[i][3](my);
+  fast=false;$('#stage').classList.remove('fm');
+  for(let i=from;i<STEPS.length;i++){ui(i);say(STEPS[i][0]);await w(600,my);await STEPS[i][3](my);await w(600,my)}
+  sub('✅ Hoàn thành! 请品茶。');say('请品茶');$('#prog').style.width='100%'}catch(e){if(e!=='x')console.error(e)}
+ if(my===run){setPlay(false);$('#stage').classList.remove('go')}}
+function stopAudio(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function stopSim(){run++;fast=false;$('#stage').classList.remove('fm','sim');setPlay(false);resetScene();stopAudio();sub('')}
+$('#chips').innerHTML=STEPS.map((s,i)=>`<button class="chip han" data-i="${i}">${i+1}. ${s[0]}</button>`).join('');
+$$('.chip').forEach(b=>b.onclick=()=>play(+b.dataset.i));
+$('#playBtn').onclick=()=>{if(!playing)play(cur>=0&&cur<STEPS.length-1?cur:0);else{paused=!paused;setPlay(true)}};
+$('#prevBtn').onclick=()=>play(Math.max(0,cur-1));$('#nextBtn').onclick=()=>play(Math.min(STEPS.length-1,cur+1));
+$('#spd').onchange=e=>speed=+e.target.value;
+function cap(t,py){$('#capMain').innerHTML=`${t}<div class="py" style="font-size:.85rem">${py}</div>`}
+$('#rstBtn').onclick=()=>{stopSim();cur=-1;$('#prog').style.width=0;$$('.chip').forEach(c=>c.classList.remove('act'));cap('Bấm ▶️ để xem video từng bước, hoặc click vào vật phẩm 👆','')};
+/* Rót thực hành: 7 phần = đúng, đầy 100% = sai (rung) */
+$('#p7').onclick=()=>{stopSim();[0,1,2].forEach(i=>fillT(cupT(i),.79,T2));cap('七分满，对了！茶满欺人。','qī fēn mǎn, duì le!');speak('七分满')};
+$('#p10').onclick=()=>{stopSim();[0,1,2].forEach(i=>fillT(cupT(i),1.15,T2));const s=$('#stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+ cap('❌ 不对！茶满欺人，只倒七分满。','bú duì! chá mǎn qī rén, zhǐ dào qī fēn mǎn');speak('茶满欺人')};
+
+/* ===== Quiz 5 câu ===== */
+const Q=[
+{q:'Đây là dụng cụ gì? (vật đang nhấp nháy trên bàn trà · 这是什么？)',hl:'caze',o:['茶则','茶巾','茶荷','茶滤'],a:0,say:'茶则'},
+{q:'Thao tác 温杯 nghĩa là gì?',o:['Tráng ấm chén','Rửa trà','Rót trà','Ngửi hương'],a:0,say:'温杯'},
+{q:'Khi được rót trà, con làm gì?',o:['Gõ ngón tay cảm ơn (叩指礼)','Uống ngay, không nói gì','Đặt mạnh chén xuống bàn','Đẩy chén ra xa'],a:0,say:'叩指礼'},
+{q:'Rót trà đầy chén là đúng hay sai?',o:['Đúng','Sai – chỉ rót 7 phần (七分满)'],a:1,say:'七分满'},
+{q:'Nên dâng trà cho ai trước?',o:['Người lớn tuổi (先长后幼)','Em nhỏ nhất','Người ngồi gần nhất','Ai cũng được'],a:0,say:'先长后幼'}];
+let qi=0,score=0;
+function showQ(){const q=Q[qi];$('#qn').textContent=`Câu ${qi+1}/${Q.length}`;$('#qq').textContent=q.q;$('#fb').textContent='';
+ $$('.hs.pulse').forEach(x=>x.classList.remove('pulse'));if(q.hl)$(`[data-id=${q.hl}]`).classList.add('pulse');
+ $('#qo').innerHTML=q.o.map((t,i)=>`<button class="han" data-i="${i}">${t}</button>`).join('');
+ $$('#qo button').forEach(b=>b.onclick=()=>answer(+b.dataset.i,b))}
+function answer(i,b){const q=Q[qi];if($('#qo').dataset.lock)return;
+ if(i===q.a){$('#qo').dataset.lock=1;b.classList.add('ok');score++;$('#fb').innerHTML='✅ 对了！Chính xác!';speak(q.say);
+  setTimeout(()=>{delete $('#qo').dataset.lock;qi++;qi<Q.length?showQ():finish()},1800)}
+ else{b.classList.add('no');$('#fb').innerHTML='❌ 不对，thử lại nhé!';b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
+function finish(){$$('.hs.pulse').forEach(x=>x.classList.remove('pulse'));$('#qn').textContent='Hoàn thành!';$('#qq').textContent=`🎉 恭喜你！Bạn đã hoàn thành bài kiểm tra.`;
+ $('#qo').innerHTML='<button id="again">↺ Làm lại</button>';$('#fb').textContent='Hoàn thành 5/5 câu.';$('#again').onclick=()=>{qi=0;score=0;showQ()};
+ speak('恭喜你');confetti()}
+function confetti(){const c=['#D4AF37','#7B9E6B','#b4382e','#f2d27a','#3f5a38'];
+ for(let i=0;i<60;i++){const s=document.createElement('span');s.className='cf';s.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+
+/* ===== Từ vựng + tìm kiếm ===== */
+function renderV(q=''){q=q.toLowerCase().trim();
+ $('#vg').innerHTML=V.filter(v=>!q||v.slice(0,3).join(' ').toLowerCase().includes(q)).map(v=>
+ `<div class="v"><div style="display:flex;align-items:center;gap:10px"><div class="big han">${v[0]}</div><div><div class="py">${v[1]}</div><div class="vi">${v[2]}</div></div><button class="spk" onclick="speak('${v[0]}')">🔊</button></div>
+  <div class="ex han" onclick="speak('${v[3]}')" style="cursor:pointer">${v[3]} 🔈<div class="vi">${v[4]}</div></div></div>`).join('')||'<p class="vi">Không tìm thấy từ phù hợp.</p>'}
+$('#vq').oninput=e=>renderV(e.target.value);
+
+/* ===== Khởi tạo ===== */
+if(!('speechSynthesis' in window))cap('Trình duyệt không hỗ trợ đọc tiếng Trung','');
+else speechSynthesis.onvoiceschanged=()=>{};
+render();showQ();renderV();
+</script>
+</body>
+</html>
